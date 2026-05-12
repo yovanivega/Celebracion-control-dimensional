@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Dimensional - 2 Años Sin LTC</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --atos-blue: #00aaff;
+            --metra-red: #ff0044;
+            --tech-green: #00ff88;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #020a1a;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            overflow: hidden;
+            background-image: radial-gradient(circle at center, #0a1e3d 0%, #020a1a 100%);
+        }
+
+        /* --- ESCENARIO DE EQUIPOS --- */
+        .stage {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- ATOS 5 (IZQUIERDA) --- */
+        .equipment-atos {
+            position: absolute;
+            left: 0;
+            width: 180px;
+            text-align: center;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .atos-body {
+            width: 100px;
+            height: 140px;
+            background: #333;
+            border-radius: 10px;
+            margin: 0 auto;
+            position: relative;
+            border: 2px solid #555;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .atos-lens {
+            position: absolute;
+            top: 30px; left: 20px;
+            width: 60px; height: 60px;
+            background: #111;
+            border-radius: 50%;
+            border: 4px solid var(--atos-blue);
+        }
+
+        /* Proyección de luz azul ATOS */
+        .atos-light {
+            position: absolute;
+            left: 80px; top: 40px;
+            width: 300px; height: 150px;
+            background: conic-gradient(from 150deg at 0% 50%, rgba(0, 170, 255, 0.4) 0deg, transparent 60deg);
+            filter: blur(10px);
+            animation: pulseLight 2s infinite alternate;
+            pointer-events: none;
+        }
+
+        /* --- METRASCAN (DERECHA) --- */
+        .equipment-metra {
+            position: absolute;
+            right: 0;
+            width: 180px;
+            text-align: center;
+            animation: float 4s ease-in-out infinite reverse;
+        }
+
+        .metra-body {
+            width: 120px;
+            height: 120px;
+            background: #222;
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+            border: 3px solid #444;
+            display: flex;
+            flex-wrap: wrap;
+            padding: 10px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Puntos de referencia del MetraSCAN */
+        .metra-dot {
+            width: 10px; height: 10px;
+            background: #555;
+            border-radius: 50%;
+            margin: 5px;
+        }
+
+        /* Láseres MetraSCAN */
+        .metra-lasers {
+            position: absolute;
+            right: 100px; top: 50px;
+            width: 300px; height: 100px;
+            pointer-events: none;
+        }
+
+        .laser-line {
+            position: absolute;
+            right: 0;
+            height: 1px;
+            width: 100%;
+            background: var(--metra-red);
+            box-shadow: 0 0 8px var(--metra-red);
+            opacity: 0;
+            animation: laserScan 1.5s infinite;
+        }
+
+        /* --- CENTRO (TEXTO) --- */
+        .main-content {
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 { font-size: 2rem; margin: 0; letter-spacing: 4px; color: #fff; }
+        .days { font-size: 8rem; color: var(--tech-green); text-shadow: 0 0 30px rgba(0, 255, 136, 0.5); }
+        .label { font-family: 'Share Tech Mono', monospace; font-size: 1.2rem; opacity: 0.8; }
+
+        /* --- ANIMACIONES --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulseLight {
+            from { opacity: 0.2; transform: scale(0.9); }
+            to { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        @keyframes laserScan {
+            0% { transform: translateY(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(100px); opacity: 0; }
+        }
+
+        .laser-line:nth-child(2) { animation-delay: 0.2s; }
+        .laser-line:nth-child(3) { animation-delay: 0.4s; }
+        .laser-line:nth-child(4) { animation-delay: 0.6s; }
+
+    </style>
+</head>
+<body>
+
+    <div class="stage">
+        <!-- ATOS 5 ANIMADO -->
+        <div class="equipment-atos">
+            <div class="atos-body">
+                <div class="atos-lens"></div>
+                <div class="atos-light"></div>
+            </div>
+            <p style="color: var(--atos-blue); font-size: 0.8rem; margin-top: 10px;">ATOS 5</p>
+        </div>
+
+        <!-- CONTENIDO CENTRAL -->
+        <div class="main-content">
+            <div class="label">TEAM CONTROL DIMENSIONAL</div>
+            <h1>PRECISIÓN TOTAL</h1>
+            <div class="days" id="count">0</div>
+            <div class="label">DÍAS SIN INCIDENTES LTC</div>
+            <p style="font-size: 0.9rem; margin-top: 20px; color: var(--tech-green);">TOLERANCIA ± 0.000</p>
+        </div>
+
+        <!-- METRASCAN ANIMADO -->
+        <div class="equipment-metra">
+            <div class="metra-body">
+                <div class="metra-dot"></div><div class="metra-dot"></div><div class="metra-dot"></div>
+                <div class="metra-dot"></div><div class="metra-dot"></div><div class="metra-dot"></div>
+                <div class="metra-dot"></div><div class="metra-dot"></div><div class="metra-dot"></div>
+                <div class="metra-lasers">
+                    <div class="laser-line" style="top: 10px;"></div>
+                    <div class="laser-line" style="top: 30px;"></div>
+                    <div class="laser-line" style="top: 50px;"></div>
+                    <div class="laser-line" style="top: 70px;"></div>
+                </div>
+            </div>
+            <p style="color: var(--metra-red); font-size: 0.8rem; margin-top: 10px;">MetraSCAN</p>
+        </div>
+    </div>
+
+    <script>
+        function iniciar() {
+            // Contador animado
+            let count = 0;
+            const target = 730;
+            const timer = setInterval(() => {
+                count += 10;
+                if (count >= target) {
+                    count = target;
+                    clearInterval(timer);
+                    celebrar();
+                }
+                document.getElementById('count').innerText = count;
+            }, 30);
+        }
+
+        function celebrar() {
+            const duration = 5 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#00aaff', '#00ff88']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff0044', '#00ff88']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        window.onload = iniciar;
+    </script>
+</body>
+</html>
+
